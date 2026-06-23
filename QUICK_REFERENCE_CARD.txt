@@ -1,0 +1,243 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║           🚀 LOAN APPROVAL SYSTEM - QUICK REFERENCE CARD 🚀                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⏱️  ESTIMATED TIME: 10-15 MINUTES FROM START TO FIRST LOAN DECISION          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ✓ STEP-BY-STEP COMMANDS (Copy & Paste)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔹 STEP 1: Navigate to Project (30 seconds)
+   cd /home/ubuntu/Desktop/"Jun 22 Latest Project"
+
+🔹 STEP 2: Create & Activate Virtual Environment (1 minute)
+   python3 -m venv venv
+   source venv/bin/activate
+
+🔹 STEP 3: Install Dependencies (3-5 minutes)
+   pip install -r requirements.txt
+
+🔹 STEP 4: Setup API Key (2 minutes)
+   cp .env.example .env
+   nano .env  # Add your ANTHROPIC_API_KEY
+
+🔹 STEP 5: Create Logs Directory (10 seconds)
+   mkdir -p logs
+
+🔹 STEP 6: Make Script Executable (10 seconds)
+   chmod +x start_services.sh
+
+🔹 STEP 7: Start ALL Services (3-5 minutes)
+   ./start_services.sh
+
+🔹 STEP 8: Open in Browser (10 seconds)
+   http://localhost:8501
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🌐 IMPORTANT URLs
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💬 STREAMLIT UI (Main Application)
+   → http://localhost:8501
+
+📊 APPLICANT DB MCP SERVER
+   → http://localhost:8001
+
+📈 RISK RULES DB MCP SERVER
+   → http://localhost:8002
+
+📬 NOTIFICATION SYSTEM MCP SERVER
+   → http://localhost:8004
+
+🔌 FASTAPI MICROSERVICE
+   → http://localhost:8000
+
+📖 API DOCUMENTATION (Swagger)
+   → http://localhost:8000/docs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📋 SAMPLE TEST DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LIKELY TO BE APPROVED:
+┌────────────────────────────────────────┐
+│ Applicant ID:    APP-2024-001          │
+│ Age:             35                    │
+│ Income:          $75,000               │
+│ Employment:      EMP_STABLE            │
+│ Credit Score:    720                   │
+│ Loan Amount:     $250,000              │
+│ Tenure:          60 months             │
+│ Liabilities:     $50,000               │
+│ Location:        New York              │
+└────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🎯 WHAT YOU'LL SEE IN THE UI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AFTER SUBMITTING APPLICATION:
+
+✅ Decision Card
+   • Decision: "Approved" / "Rejected" / "Requires Manual Review"
+   • Risk Score: 0-100 (e.g., 35.5)
+   • Confidence: 0-100% (e.g., 92%)
+
+✅ Decision Explanation
+   Text explaining the decision rationale
+
+✅ Key Decision Factors (Expandable)
+   • Reason 1
+   • Reason 2
+   • Reason 3
+
+✅ Audit Trail (Expandable)
+   Complete workflow steps with timestamps
+
+✅ Case Information (Expandable)
+   Case ID and processing timestamp
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ⚡ QUICK TEST VIA cURL (Alternative to UI)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+curl -X POST http://localhost:8000/evaluate-loan \
+  -H "Content-Type: application/json" \
+  -d '{
+    "applicant_id": "TEST-001",
+    "age": 35,
+    "income": 75000,
+    "employment_type": "EMP_STABLE",
+    "credit_score": 720,
+    "loan_amount": 250000,
+    "tenure_months": 60,
+    "existing_liabilities": 50000,
+    "location": "New York"
+  }'
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "Port Already in Use"
+   → pkill -f python
+   → Or use: lsof -i :8000 | grep LISTEN | awk '{print $2}' | xargs kill -9
+
+❌ "API Key Not Found"
+   → Check .env file: cat .env
+   → Ensure line: ANTHROPIC_API_KEY=sk-YOUR_KEY
+
+❌ "ModuleNotFoundError"
+   → Activate venv: source venv/bin/activate
+   → Reinstall: pip install -r requirements.txt
+
+❌ "Connection Refused"
+   → Check services: curl http://localhost:8501/health
+   → Check logs: tail -f logs/streamlit.log
+
+❌ "Timeout Waiting for Service"
+   → Wait 5-10 seconds more
+   → Check disk space: df -h
+   → Restart script: ./start_services.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📊 SYSTEM ARCHITECTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   User fills form in Streamlit UI (http://localhost:8501)
+                        ↓
+   FastAPI receives request (http://localhost:8000)
+                        ↓
+   LoanOrchestrator coordinates agents
+                        ↓
+   ┌─────────────┬──────────────┬───────────┬──────────────┐
+   ↓             ↓              ↓           ↓              ↓
+ Profile      Risk            Decision   Compliance
+ Agent        Agent           Agent      Agent
+   ↓             ↓              ↓           ↓
+ Query MCP   Query MCP      Use Claude   Query MCP
+ DB:8001     DB:8002        API         System:8004
+                        ↓
+   Decision returned with explanation & audit trail
+                        ↓
+   User sees result in Streamlit UI
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📁 KEY FILES & DIRECTORIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+app.py                    → Streamlit UI
+main.py                   → FastAPI backend
+orchestrator.py           → Multi-agent coordinator
+models.py                 → Data models
+config.py                 → Configuration
+
+agents/                   → Agent implementations
+├── applicant_profile_agent.py
+├── financial_risk_agent.py
+├── loan_decision_agent.py
+└── compliance_orchestrator_agent.py
+
+mcp_servers/              → MCP Server implementations
+├── applicant_db.py
+├── risk_rules_db.py
+└── notification_system.py
+
+logs/                     → Log files
+├── applicant_db.log
+├── risk_rules_db.log
+├── notification_system.log
+├── fastapi.log
+└── streamlit.log
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ✅ SUCCESS CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Virtual environment created and activated
+□ Dependencies installed (pip install -r requirements.txt)
+□ API key configured in .env file
+□ logs directory created (mkdir -p logs)
+□ Startup script made executable (chmod +x start_services.sh)
+□ All services started successfully (./start_services.sh)
+□ http://localhost:8501 accessible in browser
+□ Loan application form is visible
+□ Sample application submitted successfully
+□ Decision displayed with decision type, risk score, and confidence
+□ Expandable factors, audit trail, and case info visible
+□ API docs visible at http://localhost:8000/docs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📞 HELP & DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Read these files in order:
+
+1. 00_START_HERE.md              → Overview & setup
+2. QUICK_START.md                → Quick 5-min setup
+3. RUNBOOK_COMPLETE_SETUP.md     → Detailed runbook (THIS FILE)
+4. README.md                     → Complete documentation
+5. IMPLEMENTATION_GUIDE.md       → Technical deep dive
+6. PROJECT_SUMMARY.md            → Project features & status
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🎉 YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Just follow the 8 COMMAND steps above and you'll have:
+✓ A fully functional multi-agent AI system
+✓ An intelligent loan approval engine
+✓ A user-friendly web interface
+✓ Complete audit trails for compliance
+✓ API endpoints for integration
+
+Total time: 10-15 minutes
+Ready for: Development, Testing, Demo, Production Hardening
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Last Updated: 2026-06-22
+Questions? Check RUNBOOK_COMPLETE_SETUP.md for detailed troubleshooting

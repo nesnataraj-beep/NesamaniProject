@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  applicant-db:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: mcp_servers.applicant_db
+    ports:
+      - "8001:8001"
+    environment:
+      - LOG_LEVEL=INFO
+    networks:
+      - loan-network
+
+  risk-rules-db:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: mcp_servers.risk_rules_db
+    ports:
+      - "8002:8002"
+    environment:
+      - LOG_LEVEL=INFO
+    networks:
+      - loan-network
+
+  notification-system:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+      args:
+        SERVICE: mcp_servers.notification_system
+    ports:
+      - "8004:8004"
+    environment:
+      - LOG_LEVEL=INFO
+    networks:
+      - loan-network
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - APPLICANT_DB_URL=http://applicant-db:8001
+      - RISK_RULES_DB_URL=http://risk-rules-db:8002
+      - NOTIFICATION_SYSTEM_URL=http://notification-system:8004
+    depends_on:
+      - applicant-db
+      - risk-rules-db
+      - notification-system
+    networks:
+      - loan-network
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - API_BASE_URL=http://fastapi:8000
+    depends_on:
+      - fastapi
+    networks:
+      - loan-network
+
+networks:
+  loan-network:
+    driver: bridge
